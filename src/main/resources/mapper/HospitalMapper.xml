@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiaoniucr.mapper.HospitalMapper">
+    <resultMap id="BaseResultMap" type="com.xiaoniucr.entity.Hospital">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="hospital_name" jdbcType="VARCHAR" property="hospitalName"/>
+        <result column="hospital_type" jdbcType="INTEGER" property="hospitalType"/>
+        <result column="found_time" jdbcType="VARCHAR" property="foundTime"/>
+        <result column="grade" jdbcType="INTEGER" property="grade"/>
+        <result column="level" jdbcType="INTEGER" property="level"/>
+        <result column="longitude" jdbcType="DOUBLE" property="longitude"/>
+        <result column="latitude" jdbcType="DOUBLE" property="latitude"/>
+        <result column="director" jdbcType="VARCHAR" property="director"/>
+        <result column="telephone" jdbcType="VARCHAR" property="telephone"/>
+        <result column="cover" jdbcType="VARCHAR" property="cover"/>
+        <result column="address" jdbcType="VARCHAR" property="address"/>
+        <result column="brief" jdbcType="VARCHAR" property="brief"/>
+        <result column="detail" jdbcType="VARCHAR" property="detail"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        , hospital_name, hospital_type, found_time, grade, level, longitude, latitude, director, telephone, cover, address, brief, detail, create_time, update_time
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from t_hospital
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete
+        from t_hospital
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <insert id="insert" parameterType="com.xiaoniucr.entity.Hospital">
+        insert into t_hospital (id, hospital_name, hospital_type, found_time, grade, level,
+                                longitude, latitude, director, telephone, cover, address, brief,
+                                detail, create_time, update_time)
+        values (#{id,jdbcType=INTEGER}, #{hospitalName,jdbcType=VARCHAR}, #{hospitalType,jdbcType=INTEGER},
+                #{foundTime,jdbcType=VARCHAR}, #{grade,jdbcType=INTEGER}, #{level,jdbcType=INTEGER},
+                #{longitude,jdbcType=DOUBLE}, #{latitude,jdbcType=DOUBLE}, #{director,jdbcType=VARCHAR},
+                #{telephone,jdbcType=VARCHAR}, #{cover,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR}, #{brief,jdbcType=VARCHAR},
+                #{detail,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" parameterType="com.xiaoniucr.entity.Hospital">
+        insert into t_hospital
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                id,
+            </if>
+            <if test="hospitalName != null">
+                hospital_name,
+            </if>
+            <if test="hospitalType != null">
+                hospital_type,
+            </if>
+            <if test="foundTime != null">
+                found_time,
+            </if>
+            <if test="grade != null">
+                grade,
+            </if>
+            <if test="level != null">
+                level,
+            </if>
+            <if test="longitude != null">
+                longitude,
+            </if>
+            <if test="latitude != null">
+                latitude,
+            </if>
+            <if test="director != null">
+                director,
+            </if>
+            <if test="telephone != null">
+                telephone,
+            </if>
+            <if test="cover != null">
+                cover,
+            </if>
+            <if test="address != null">
+                address,
+            </if>
+            <if test="brief != null">
+                brief,
+            </if>
+            <if test="detail != null">
+                detail,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+            <if test="updateTime != null">
+                update_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=INTEGER},
+            </if>
+            <if test="hospitalName != null">
+                #{hospitalName,jdbcType=VARCHAR},
+            </if>
+            <if test="hospitalType != null">
+                #{hospitalType,jdbcType=INTEGER},
+            </if>
+            <if test="foundTime != null">
+                #{foundTime,jdbcType=VARCHAR},
+            </if>
+            <if test="grade != null">
+                #{grade,jdbcType=INTEGER},
+            </if>
+            <if test="level != null">
+                #{level,jdbcType=INTEGER},
+            </if>
+            <if test="longitude != null">
+                #{longitude,jdbcType=DOUBLE},
+            </if>
+            <if test="latitude != null">
+                #{latitude,jdbcType=DOUBLE},
+            </if>
+            <if test="director != null">
+                #{director,jdbcType=VARCHAR},
+            </if>
+            <if test="telephone != null">
+                #{telephone,jdbcType=VARCHAR},
+            </if>
+            <if test="cover != null">
+                #{cover,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="brief != null">
+                #{brief,jdbcType=VARCHAR},
+            </if>
+            <if test="detail != null">
+                #{detail,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.xiaoniucr.entity.Hospital">
+        update t_hospital
+        <set>
+            <if test="hospitalName != null">
+                hospital_name = #{hospitalName,jdbcType=VARCHAR},
+            </if>
+            <if test="hospitalType != null">
+                hospital_type = #{hospitalType,jdbcType=INTEGER},
+            </if>
+            <if test="foundTime != null">
+                found_time = #{foundTime,jdbcType=INTEGER},
+            </if>
+            <if test="grade != null">
+                grade = #{grade,jdbcType=INTEGER},
+            </if>
+            <if test="level != null">
+                level = #{level,jdbcType=INTEGER},
+            </if>
+            <if test="longitude != null">
+                longitude = #{longitude,jdbcType=DOUBLE},
+            </if>
+            <if test="latitude != null">
+                latitude = #{latitude,jdbcType=DOUBLE},
+            </if>
+            <if test="director != null">
+                director = #{director,jdbcType=VARCHAR},
+            </if>
+            <if test="telephone != null">
+                telephone = #{telephone,jdbcType=VARCHAR},
+            </if>
+            <if test="cover != null">
+                cover = #{cover,jdbcType=VARCHAR},
+            </if>
+            <if test="address != null">
+                address = #{address,jdbcType=VARCHAR},
+            </if>
+            <if test="brief != null">
+                brief = #{brief,jdbcType=VARCHAR},
+            </if>
+            <if test="detail != null">
+                detail = #{detail,jdbcType=VARCHAR},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="com.xiaoniucr.entity.Hospital">
+        update t_hospital
+        set hospital_name = #{hospitalName,jdbcType=VARCHAR},
+            hospital_type = #{hospitalType,jdbcType=INTEGER},
+            found_time    = #{foundTime,jdbcType=VARCHAR},
+            grade         = #{grade,jdbcType=INTEGER},
+            level         = #{level,jdbcType=INTEGER},
+            longitude     = #{longitude,jdbcType=DOUBLE},
+            latitude      = #{latitude,jdbcType=DOUBLE},
+            director      = #{director,jdbcType=VARCHAR},
+            telephone     = #{telephone,jdbcType=VARCHAR},
+            cover         = #{cover,jdbcType=VARCHAR},
+            address       = #{address,jdbcType=VARCHAR},
+            brief         = #{brief,jdbcType=VARCHAR},
+            detail        = #{detail,jdbcType=VARCHAR},
+            create_time   = #{createTime,jdbcType=TIMESTAMP},
+            update_time   = #{updateTime,jdbcType=TIMESTAMP}
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <select id="findList" resultType="com.xiaoniucr.entity.Hospital">
+        select * from t_hospital
+        <where>
+            <if test="hospitalType != null and hospitalType != ''">
+                and hospital_type = #{hospitalType}
+            </if>
+            <if test="grade != null and grade != ''">
+                and grade = #{grade}
+            </if>
+            <if test="level != null and level != ''">
+                and level = #{level}
+            </if>
+            <if test="hospitalName != null and hospitalName != ''">
+                and hospital_name like concat('%',#{hospitalName},'%')
+            </if>
+        </where>
+        order by create_time desc
+        limit #{start},#{limit};
+    </select>
+
+    <select id="findTotal" resultType="java.lang.Integer">
+        select count(id) from t_hospital
+        <where>
+            <if test="hospitalType != null and hospitalType != ''">
+                and hospital_type = #{hospitalType}
+            </if>
+            <if test="grade != null and grade != ''">
+                and grade = #{grade}
+            </if>
+            <if test="level != null and level != ''">
+                and level = #{level}
+            </if>
+            <if test="hospitalName != null and hospitalName != ''">
+                and hospital_name like concat('%',#{hospitalName},'%')
+            </if>
+        </where>
+    </select>
+
+
+    <select id="findAll" resultType="com.xiaoniucr.entity.Hospital">
+        select *
+        from t_hospital
+        order by id asc;
+    </select>
+
+</mapper>
